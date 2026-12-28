@@ -1,31 +1,23 @@
 import React, { ReactNode, Suspense } from "react";
-
+import type { Metadata } from "next";
 import Header from '@/app/components/Header'
-
-import Footer from '@/app/components/Footer'
 import Loading from "./loading";
+import Providers from "./providers";
 
+export const metadata: Metadata = { title: 'Employee Manager' }
 
-
-
-interface Props {
-    children: ReactNode;
-}
- 
-const RootLayout = ({ children }:Props)=> {
+const RootLayout = ({ children }: { children: ReactNode }) => {
   return (
-    <>
-    <html>
-
+    <html lang="en">
       <body>
-      <Header></Header>
-      <Suspense fallback={<Loading/>}>
-      <main>{children}</main>
-      </Suspense>
-      
+        <Providers>
+          <Header />
+          <Suspense fallback={<Loading />}>
+            <main>{children}</main>
+          </Suspense>
+        </Providers>
       </body>
     </html>
-    </>
   )
 }
 

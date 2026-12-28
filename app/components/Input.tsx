@@ -1,9 +1,15 @@
 import React from 'react'
-import TextField from '@mui/material/TextField';
-const Input = (props:TextProps) =>{
-    const {id,label,variant,name} = props
-  return (
-    <TextField id={id} label={label} variant={variant} name={name}/>
-  )
-}
+import TextField, { type TextFieldProps } from '@mui/material/TextField';
+
+/** Filled text field that gets a red border while it has an error. */
+const Input = (props: TextFieldProps) => (
+    <TextField
+        variant="filled"
+        hiddenLabel
+        fullWidth
+        size="small"
+        sx={{ '& .MuiFilledInput-root.Mui-error': { border: '1px solid', borderColor: 'error.main' } }}
+        {...props}
+    />
+)
 export default  Input;

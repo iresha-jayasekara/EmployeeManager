@@ -1,5 +1,8 @@
-export default async function fetchEmployees() {
-    const res = await fetch(`https://jsonplaceholder.typicode.com/users`)
-    if(!res.ok) undefined
-    return res
+import { employeeApiUrl } from './employeeApiUrl'
+
+/** Server-side fetch of the full list, used to render the first page load. */
+export default async function fetchEmployees(): Promise<Employee[]> {
+    const res = await fetch(employeeApiUrl(), { cache: 'no-store' })
+    if (!res.ok) throw new Error(`Employee API responded with ${res.status}`)
+    return res.json()
 }

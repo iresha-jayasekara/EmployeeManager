@@ -10,7 +10,7 @@ function Header() {
       <AppBar position="static" >
         <Toolbar >
             <Typography variant="h5" component="div" sx={{ flexGrow: 1 }}>
-                Task Manager
+                Employee Manager
             </Typography>
         </Toolbar>
       </AppBar>

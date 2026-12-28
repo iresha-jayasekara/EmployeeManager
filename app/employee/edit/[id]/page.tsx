@@ -1,8 +1,9 @@
-import React from 'react'
+import { notFound } from 'next/navigation'
+import EmployeeForm from '@/app/components/EmployeeForm'
 import fetchEmployee from '@/lib/fetchEmployee'
-import notFound from './notFound'
-export default async function page({params:{id}}:Props) {
-    const res = await fetchEmployee(id)
-    if(!res.ok) notFound()
-    return res
+
+export default async function Page({ params: { id } }: Props) {
+  const employee = await fetchEmployee(id)
+  if (!employee) notFound()
+  return <EmployeeForm employee={employee} />
 }

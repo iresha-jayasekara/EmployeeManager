@@ -1,11 +1,12 @@
 'use client'
 import Link from "next/link"
 import Button from '@mui/material/Button';
-export default function ButtonComponent(props:any) {
-    const {varient,color,text,url,position,topSpace,type} = props;
+
+/** Pill-shaped button that navigates to another page. */
+export default function ButtonComponent({ url, text }: { url: string, text: string }) {
     return (
-        <Button variant={varient} color={color} style={{marginTop:topSpace}}>
-            <Link href={url}>{text}</Link>
+        <Button component={Link} href={url} variant="contained" sx={{ borderRadius: 8, paddingX: 3 }}>
+            {text}
         </Button>
     )
 }

@@ -1,13 +1,13 @@
 import React from 'react'
 import { InputLabel } from '@mui/material';
-import Typography from '@mui/material/Typography';
+import Typography, { type TypographyProps } from '@mui/material/Typography';
 
-export default function Label(props) {
-    const {text} = props
+type LabelProps = { text: string, htmlFor?: string, variant?: TypographyProps['variant'] }
+
+export default function Label({ text, htmlFor, variant = 'h5' }: LabelProps) {
   return (
-    <InputLabel htmlFor="input-with-icon-adornment">
-        
-        <Typography variant="h5" component="span" sx={{ flexGrow: 1 }}>
+    <InputLabel htmlFor={htmlFor}>
+        <Typography variant={variant} component="span" color="text.primary">
             {text}
         </Typography>
     </InputLabel>

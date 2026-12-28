@@ -34,10 +34,3 @@ type TextProps = {
     variant:string,
     name:string,
 }
-
-type Task = {
-    id: number,
-    title: string,
-    description:string,
-    completed: boolean,
-}
